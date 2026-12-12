@@ -33,32 +33,32 @@ const ACCENT_STYLES: Record<
 const LEFT_WING: WingConfig = {
   accent: "terracotta",
   icon: Trash2,
-  title: "Waste Intelligence",
-  subtitle: "Upstream & TPST Operations",
+  title: "Intelijen Sampah",
+  subtitle: "Operasional Hulu & TPST",
   items: [
-    "Waste intake & padukuhan tracking",
-    "Classification & sorting records",
-    "Processing batch management",
-    "Residue volume monitoring",
-    "Operational throughput analytics",
+    "Pencatatan sampah masuk & padukuhan",
+    "Catatan klasifikasi & pemilahan",
+    "Manajemen batch pengolahan",
+    "Pemantauan volume residu",
+    "Analitik kapasitas operasional",
   ],
-  footerNote: "Streams live operational records to AI core",
+  footerNote: "Mengalirkan catatan operasional langsung ke inti AI",
   delay: 0.16,
 };
 
 const RIGHT_WING: WingConfig = {
   accent: "olive",
   icon: Recycle,
-  title: "Circular Economy",
-  subtitle: "Downstream Value & Commerce",
+  title: "Ekonomi Sirkular",
+  subtitle: "Nilai Hilir & Niaga",
   items: [
-    "BSF maggot & kasgot production",
-    "Recycled & farm stock inventory",
-    "Community product catalog",
-    "Buyer purchase requests",
-    "Economic value analytics",
+    "Produksi maggot BSF & kasgot",
+    "Inventori stok daur ulang & ternak",
+    "Katalog produk komunitas",
+    "Permintaan pembelian mitra",
+    "Analitik nilai ekonomi",
   ],
-  footerNote: "Feeds inventory & revenue signals to AI core",
+  footerNote: "Mengirim sinyal stok & pendapatan ke inti AI",
   delay: 0.24,
 };
 
@@ -222,8 +222,8 @@ export default function Slide03Solution({
           <span className="text-terracotta">Intelligence</span>
         </Headline>
         <Sub className="mt-3" delay={reduced ? 0 : 0.12}>
-          One integrated platform connecting operational waste management,
-          circular production, and grounded AI.
+          Satu platform terintegrasi yang menghubungkan pengelolaan sampah,
+          produksi sirkular, dan AI berbasis data.
         </Sub>
       </header>
 
@@ -249,18 +249,18 @@ export default function Slide03Solution({
             <div className="neu-inset flex h-full w-full flex-col items-center justify-center rounded-full p-4">
               <Sparkles className="h-12 w-12 text-amber" />
               <span className="mt-2 font-heading text-[24px] font-semibold leading-tight text-ink">
-                AI Assistant
+                Asisten AI
               </span>
             </div>
           </div>
 
           <NeuPanel className="mt-6 rounded-2xl px-6 py-4">
             <p className="text-[18px] font-medium leading-snug text-ink">
-              Answers natural-language questions &amp; surfaces operational
-              insight
+              Menjawab pertanyaan bahasa alami &amp; menyajikan wawasan
+              operasional
             </p>
             <p className="mt-1 text-[15px] text-ink-muted">
-              Grounded in live system data &amp; Sinduadi SOPs
+              Berbasis data sistem langsung &amp; SOP Sinduadi
             </p>
           </NeuPanel>
         </motion.div>
@@ -273,7 +273,7 @@ export default function Slide03Solution({
       <footer className="flex justify-center">
         <TakeawayStrip
           delay={reduced ? 0 : 0.45}
-          text="Waste operations and economic value creation run on one shared intelligence layer."
+          text="Operasional sampah dan penciptaan nilai ekonomi berjalan pada satu lapisan kecerdasan bersama."
         />
       </footer>
     </div>

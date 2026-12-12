@@ -17,28 +17,28 @@ const BOTTLENECKS: Bottleneck[] = [
   {
     id: "source-sorting",
     icon: Disc3,
-    title: "Source Sorting Consistency",
+    title: "Konsistensi Pemilahan Sumber",
     description:
-      "Household waste separation across padukuhan is not yet optimal, adding manual sorting burden at TPST.",
-    pill: "Upstream Provenance",
+      "Pemilahan sampah rumah tangga antar padukuhan belum optimal, sehingga menambah beban sortir manual di TPST.",
+    pill: "Asal Hulu",
     accentClass: "text-terracotta",
   },
   {
     id: "processing-capacity",
     icon: Cog,
-    title: "Facility & Machine Throughput",
+    title: "Kapasitas Fasilitas & Mesin",
     description:
-      "Sorting lines, bioconversion trays, and recovery machines operate with limited daily capacity.",
-    pill: "Capacity Planning",
+      "Jalur sortir, baki biokonversi, dan mesin pengolahan masih beroperasi dengan kapasitas harian terbatas.",
+    pill: "Perencanaan Kapasitas",
     accentClass: "text-amber",
   },
   {
     id: "data-integration",
     icon: Database,
-    title: "Unified Operational & Economic Data",
+    title: "Data Operasional & Ekonomi Terpadu",
     description:
-      "Connecting waste intake, BSF/product output, and buyer demand turns daily logs into decisions.",
-    pill: "Connected Ledger",
+      "Menghubungkan data sampah masuk, hasil BSF/produk, dan permintaan pembeli mengubah catatan harian menjadi keputusan.",
+    pill: "Buku Besar Terpadu",
     accentClass: "text-olive",
   },
 ];
@@ -54,16 +54,16 @@ type ThroughputRow = {
 
 const THROUGHPUT_ROWS: ThroughputRow[] = [
   {
-    label: "TPST Current Processing",
-    value: "5 tons / day",
+    label: "Pengolahan TPST Saat Ini",
+    value: "5 ton / hari",
     valueClass: "text-olive",
     fillClass: "bg-olive",
     targetWidth: "18%",
     delay: 0.12,
   },
   {
-    label: "Estimated Village Generation",
-    value: "24–30 tons / day",
+    label: "Estimasi Timbulan Kalurahan",
+    value: "24–30 ton / hari",
     valueClass: "text-terracotta",
     fillClass: "bg-terracotta/80",
     targetWidth: "100%",
@@ -85,20 +85,20 @@ export default function Slide02Challenge({
         <div className="flex flex-col justify-center gap-12">
           <div>
             <Headline className="text-[68px]">
-              Optimizing a <br />
-              <span className="text-terracotta">Running Ecosystem</span>
+              Mengoptimalkan <br />
+              <span className="text-terracotta">Ekosistem Berjalan</span>
             </Headline>
             <Sub className="mt-6">
-              The circular practice already exists on the ground. Three operational
-              bottlenecks stand between current capacity and village-wide
-              intelligence.
+              Praktik sirkular sudah berjalan di lapangan. Tiga hambatan
+              operasional masih memisahkan kapasitas saat ini dari kecerdasan
+              tingkat kalurahan.
             </Sub>
           </div>
 
           <Float delay={0.26}>
             <NeuPanel className="p-8">
               <h2 className="font-heading text-[24px] font-semibold text-ink">
-                The Daily Throughput Reality
+                Realitas Kapasitas Harian
               </h2>
 
               <div className="neu-inset mt-4 rounded-2xl p-6">
@@ -131,8 +131,8 @@ export default function Slide02Challenge({
               </div>
 
               <p className="mt-4 text-[17px] leading-relaxed text-ink-soft">
-                Closing this gap requires better sorting upstream, tighter machine
-                utilization, and unified data.
+                Menutup celah ini membutuhkan pemilahan hulu yang lebih baik,
+                utilisasi mesin yang optimal, dan data terpadu.
               </p>
             </NeuPanel>
           </Float>
