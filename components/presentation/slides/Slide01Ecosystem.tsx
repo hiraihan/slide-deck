@@ -33,43 +33,43 @@ type StageNode = {
 const NODES: StageNode[] = [
   {
     key: "waste",
-    label: "Waste Collection",
-    sub: "Household & padukuhan waste intake",
+    label: "Pengumpulan Sampah",
+    sub: "Pasokan sampah rumah tangga & padukuhan",
     accent: "terracotta",
     icon: Trash2,
   },
   {
     key: "sorting",
-    label: "Sorting",
-    sub: "Source & TPST fraction separation",
+    label: "Pemilahan",
+    sub: "Pemisahan fraksi di sumber & TPST",
     accent: "terracotta",
     icon: Filter,
   },
   {
     key: "processing",
-    label: "Processing",
-    sub: "Organic & inorganic material recovery",
+    label: "Pengolahan",
+    sub: "Pemulihan material organik & anorganik",
     accent: "terracotta",
     icon: Factory,
   },
   {
     key: "maggot",
-    label: "BSF Maggot",
-    sub: "Bioconversion & kasgot organic compost",
+    label: "Maggot BSF",
+    sub: "Biokonversi & kompos organik kasgot",
     accent: "olive",
     icon: Bug,
   },
   {
     key: "livestock",
-    label: "Livestock & Products",
-    sub: "Duck feed, salted eggs & paving blocks",
+    label: "Ternak & Produk",
+    sub: "Pakan bebek, telur asin & paving block",
     accent: "olive",
     icon: Package,
   },
   {
     key: "value",
-    label: "Economic Value",
-    sub: "Community revenue returning to the village",
+    label: "Nilai Ekonomi",
+    sub: "Pendapatan warga yang kembali ke kalurahan",
     accent: "olive",
     icon: TrendingUp,
   },
@@ -135,10 +135,10 @@ export default function Slide01Ecosystem({
       {/* Header */}
       <div>
         <Headline className="text-[68px]">
-          An Existing <span className="text-olive">Circular Ecosystem</span>
+          Ekosistem <span className="text-olive">Sirkular</span> yang Sudah Ada
         </Headline>
         <Sub className="mt-3" delay={0.14}>
-          From village waste intake in Sinduadi to real community economic value.
+          Dari pengumpulan sampah desa di Sinduadi hingga nilai ekonomi nyata bagi warga.
         </Sub>
       </div>
 
@@ -331,14 +331,14 @@ export default function Slide01Ecosystem({
                     <AnimatedNumber value={5} />
                   </span>
                   <span className="font-heading text-[28px] font-semibold leading-none text-olive">
-                    tons/day
+                    ton/hari
                   </span>
                 </div>
                 <p className="mt-2.5 text-[18px] font-semibold text-ink">
-                  Waste processed daily by TPST
+                  Sampah diolah harian oleh TPST
                 </p>
                 <p className="mt-1 text-[14px] text-ink-muted">
-                  Per RRI report, Nov 2026
+                  Menurut laporan RRI, Nov 2026
                 </p>
               </div>
             </Float>
@@ -354,10 +354,10 @@ export default function Slide01Ecosystem({
                   </span>
                 </div>
                 <p className="mt-2.5 text-[18px] font-semibold text-ink">
-                  Hamlets in waste-intake coverage
+                  Padukuhan dalam cakupan layanan sampah
                 </p>
                 <p className="mt-1 text-[14px] text-ink-muted">
-                  Per RRI report, Nov 2026
+                  Menurut laporan RRI, Nov 2026
                 </p>
               </div>
             </Float>
@@ -369,14 +369,14 @@ export default function Slide01Ecosystem({
                     24–30
                   </span>
                   <span className="font-heading text-[28px] font-semibold leading-none text-amber">
-                    tons/day
+                    ton/hari
                   </span>
                 </div>
                 <p className="mt-2.5 text-[18px] font-semibold text-ink">
-                  Estimated total daily waste generation in Sinduadi
+                  Estimasi total timbulan sampah harian di Sinduadi
                 </p>
                 <p className="mt-1 text-[14px] text-ink-muted">
-                  Estimate · same report, capacity gap to close
+                  Estimasi · laporan sama, celah kapasitas untuk ditutup
                 </p>
               </div>
             </Float>
@@ -385,7 +385,7 @@ export default function Slide01Ecosystem({
           <TakeawayStrip
             accent="olive"
             delay={reduced ? 0 : 0.5}
-            text="Sinduadi already runs this circular loop — we make every flow measurable and intelligent."
+            text="Sinduadi sudah menjalankan siklus sirkular ini — kami membuat setiap alurnya terukur dan cerdas."
           />
         </div>
       </div>

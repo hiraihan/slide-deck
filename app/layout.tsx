@@ -17,7 +17,7 @@ const plusJakarta = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: "Sinduadi Circular Intelligence",
-  description: "Turning Circular Practices into Data-Driven Progress.",
+  description: "Mengubah Praktik Sirkular menjadi Kemajuan Berbasis Data.",
 };
 
 export const viewport = {
@@ -29,7 +29,7 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${plusJakarta.variable}`}>
+    <html lang="id" className={`${fraunces.variable} ${plusJakarta.variable}`}>
       <body className="bg-clay text-ink antialiased">{children}</body>
     </html>
   );

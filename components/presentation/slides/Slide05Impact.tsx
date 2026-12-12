@@ -18,37 +18,37 @@ const CHAMBERS: ImpactChamber[] = [
   {
     key: "environmental",
     icon: Leaf,
-    title: "Environmental",
+    title: "Lingkungan",
     description:
-      "Measurable material flow from padukuhan intake to sorting recovery and tracked residue reduction.",
-    outcomeTitle: "Closed-Loop Material Ledger",
+      "Aliran material terukur mulai dari penerimaan padukuhan, pemulihan pemilahan, hingga pengurangan residu terpantau.",
+    outcomeTitle: "Buku Besar Material Tertutup",
     outcomeDetail:
-      "Every incoming load is weighed, classified, and traced to bioconversion, recycling, or residue.",
-    tags: ["Padukuhan Provenance", "Sorting Yield", "Residue Visibility"],
+      "Setiap muatan masuk ditimbang, diklasifikasi, dan dilacak menuju biokonversi, daur ulang, atau residu.",
+    tags: ["Asal Padukuhan", "Hasil Pemilahan", "Visibilitas Residu"],
     accentText: "text-olive",
   },
   {
     key: "economic",
     icon: TrendingUp,
-    title: "Economic",
+    title: "Ekonomi",
     description:
-      "Structured production, live stock readiness, and direct marketplace access for circular village products.",
-    outcomeTitle: "Village Circular Commerce",
+      "Produksi terstruktur, kesiapan stok langsung, dan akses pasar terbuka bagi produk sirkular kalurahan.",
+    outcomeTitle: "Niaga Sirkular Kalurahan",
     outcomeDetail:
-      "Recovered organic & inorganic fractions become inventoried products ready for local buyers.",
-    tags: ["Maggot & Kasgot", "Salted Eggs & Paving", "Buyer Demand"],
+      "Fraksi organik dan anorganik terpulihkan menjadi produk tercatat yang siap dibeli mitra lokal.",
+    tags: ["Maggot & Kasgot", "Telur Asin & Paving", "Permintaan Pembeli"],
     accentText: "text-terracotta",
   },
   {
     key: "social",
     icon: Users,
-    title: "Social",
+    title: "Sosial",
     description:
-      "Shared operational clarity and SOP-guided decisions for TPST managers, operators, and 18 padukuhan.",
-    outcomeTitle: "Shared Village Intelligence",
+      "Kejelasan operasional bersama dan keputusan berpanduan SOP bagi pengelola TPST, operator, dan 18 padukuhan.",
+    outcomeTitle: "Kecerdasan Kalurahan Bersama",
     outcomeDetail:
-      "Operators and kalurahan stakeholders consult the same live records and SOP knowledge base.",
-    tags: ["18 Padukuhan", "SOP Knowledge Base", "Transparent Reporting"],
+      "Operator dan pemangku kepentingan kalurahan merujuk catatan langsung dan basis pengetahuan SOP yang sama.",
+    tags: ["18 Padukuhan", "Basis Pengetahuan SOP", "Laporan Transparan"],
     accentText: "text-amber",
   },
 ];
@@ -64,17 +64,17 @@ export default function Slide05Impact({ reduced = false }: Slide05ImpactProps) {
     <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-clay px-24 py-16">
       <header>
         <Headline className="text-[66px]">
-          Towards a <span className="text-terracotta">Smarter</span>{" "}
-          <span className="text-olive">Circular Village</span>
+          Menuju <span className="text-terracotta">Kalurahan Sirkular</span>{" "}
+          <span className="text-olive">yang Lebih Cerdas</span>
         </Headline>
         <Sub className="mt-3">
-          Measurable environmental flow, stronger community commerce, and
-          transparent village governance.
+          Aliran lingkungan terukur, niaga warga yang lebih kuat, dan tata
+          kelola kalurahan yang transparan.
         </Sub>
       </header>
 
       <section
-        aria-label="Three pillars of circular village impact"
+        aria-label="Tiga pilar dampak kalurahan sirkular"
         className="mt-8 grid flex-1 grid-cols-3 items-stretch gap-9"
       >
         {CHAMBERS.map((chamber, idx) => {
@@ -134,12 +134,12 @@ export default function Slide05Impact({ reduced = false }: Slide05ImpactProps) {
         >
           <div>
             <h2 className="font-heading text-[46px] font-semibold leading-tight tracking-[-0.02em] text-ink">
-              Turning Circular Practices into{" "}
-              <span className="text-terracotta">Data-Driven Progress.</span>
+              Mengubah Praktik Sirkular menjadi{" "}
+              <span className="text-terracotta">Kemajuan Berbasis Data.</span>
             </h2>
             <p className="mt-2 text-[20px] font-medium text-ink-soft">
-              Sinduadi Circular Intelligence — Empowering Kalurahan
-              Sinduadi&apos;s Running Circular Economy
+              Sinduadi Circular Intelligence — Memberdayakan Ekonomi Sirkular
+              Kalurahan Sinduadi yang Sudah Berjalan
             </p>
           </div>
 
