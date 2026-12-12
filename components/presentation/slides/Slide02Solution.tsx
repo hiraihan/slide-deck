@@ -1,8 +1,20 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { ArrowRight, Check, Recycle, Sparkles, Trash2 } from "lucide-react";
-import { EASE, Float, Headline, NeuPanel, Sub, TakeawayStrip } from "./shared";
+import {
+  Accessibility,
+  ArrowRight,
+  BookOpen,
+  Check,
+  Database,
+  Languages,
+  LayoutGrid,
+  Recycle,
+  ShieldCheck,
+  Trash2,
+  WifiOff,
+} from "lucide-react";
+import { EASE, Float, Headline, NeuPanel, Sub } from "./shared";
 
 type WingAccent = "terracotta" | "olive";
 
@@ -16,51 +28,50 @@ interface WingConfig {
   delay: number;
 }
 
-const ACCENT_STYLES: Record<
-  WingAccent,
-  {
-    text: string;
-  }
-> = {
-  terracotta: {
-    text: "text-terracotta",
-  },
-  olive: {
-    text: "text-olive",
-  },
+const ACCENT_STYLES: Record<WingAccent, { text: string }> = {
+  terracotta: { text: "text-terracotta" },
+  olive: { text: "text-olive" },
 };
 
 const LEFT_WING: WingConfig = {
   accent: "terracotta",
   icon: Trash2,
-  title: "Intelijen Sampah",
-  subtitle: "Operasional Hulu & TPST",
+  title: "Hulu dan TPST",
+  subtitle: "Sampah masuk sampai residu",
   items: [
-    "Pencatatan sampah masuk & padukuhan",
-    "Catatan klasifikasi & pemilahan",
-    "Manajemen batch pengolahan",
-    "Pemantauan volume residu",
-    "Analitik kapasitas operasional",
+    "Pencatatan sampah masuk per padukuhan",
+    "Input suara dan foto berbantuan AI",
+    "Pemilahan, batch, dan susut proses",
+    "Pencatatan residu, rekap harian, dan analitik",
+    "Pencatatan tunggal untuk seluruh operator",
   ],
-  footerNote: "Mengalirkan catatan operasional langsung ke inti AI",
+  footerNote: "Menjadi sumber data operasional",
   delay: 0.16,
 };
 
 const RIGHT_WING: WingConfig = {
   accent: "olive",
   icon: Recycle,
-  title: "Ekonomi Sirkular",
-  subtitle: "Nilai Hilir & Niaga",
+  title: "Hilir dan Niaga",
+  subtitle: "Produk sampai pembeli",
   items: [
-    "Produksi maggot BSF & kasgot",
-    "Inventori stok daur ulang & ternak",
-    "Katalog produk komunitas",
-    "Permintaan pembelian mitra",
-    "Analitik nilai ekonomi",
+    "Produk maggot, kasgot, dan paving",
+    "Stok fisik dan katalog komunitas",
+    "Permintaan pembeli dan ketertelusuran produk",
+    "Papan dampak publik",
+    "Analitik nilai ekonomi kalurahan",
   ],
-  footerNote: "Mengirim sinyal stok & pendapatan ke inti AI",
+  footerNote: "Menjadi sumber data niaga",
   delay: 0.24,
 };
+
+const CONDITION_CHIPS = [
+  { icon: WifiOff, label: "Web tanpa instalasi" },
+  { icon: Accessibility, label: "Tombol besar dan input suara" },
+  { icon: LayoutGrid, label: "Input manual tersedia" },
+  { icon: Languages, label: "Bahasa dan istilah lokal" },
+  { icon: ShieldCheck, label: "Kontrol akses dan audit" },
+];
 
 function WingPanel({
   config,
@@ -75,7 +86,7 @@ function WingPanel({
 
   return (
     <Float className="relative z-10" delay={reduced ? 0 : delay}>
-      <NeuPanel className="relative z-10 flex h-[540px] flex-col justify-between p-9">
+      <NeuPanel className="relative z-10 flex h-[560px] flex-col justify-between p-9">
         <div className="flex items-center gap-5">
           <div
             className={`neu-inset flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl ${styles.text}`}
@@ -83,10 +94,10 @@ function WingPanel({
             <Icon className="h-8 w-8" />
           </div>
           <div>
-            <h2 className="font-heading text-[32px] font-semibold leading-tight text-ink">
+            <h2 className="font-heading text-[34px] font-semibold leading-tight text-ink">
               {title}
             </h2>
-            <p className="text-[16px] text-ink-muted">{subtitle}</p>
+            <p className="text-[17px] text-ink-muted">{subtitle}</p>
           </div>
         </div>
 
@@ -101,7 +112,7 @@ function WingPanel({
                 delay: reduced ? 0 : delay + 0.08 + idx * 0.05,
                 ease: EASE,
               }}
-              className="neu-inset-sm flex items-center gap-3.5 rounded-xl px-5 py-3 text-[20px] font-medium text-ink"
+              className="neu-inset-sm flex items-center gap-3.5 rounded-xl px-5 py-3 text-[21px] font-medium text-ink"
             >
               <Check className={`h-5 w-5 shrink-0 ${styles.text}`} />
               <span>{item}</span>
@@ -110,7 +121,7 @@ function WingPanel({
         </ul>
 
         <div
-          className={`flex items-center gap-2 text-[16px] font-medium ${styles.text}`}
+          className={`flex items-center gap-2 text-[17px] font-medium ${styles.text}`}
         >
           <span>{footerNote}</span>
           <ArrowRight className="h-4 w-4 shrink-0" />
@@ -153,7 +164,6 @@ function ArchitectureConnectors({ reduced }: { reduced: boolean }) {
         </marker>
       </defs>
 
-      {/* Left Wing -> Center AI Core */}
       <motion.path
         d="M 674 210 L 728 210"
         stroke="#b54d25"
@@ -165,7 +175,6 @@ function ArchitectureConnectors({ reduced }: { reduced: boolean }) {
         animate={{ opacity: 0.9 }}
         transition={{ duration: reduced ? 0 : 0.6, delay: reduced ? 0 : 0.35 }}
       />
-      {/* Center AI Core -> Left Wing */}
       <motion.path
         d="M 728 246 L 674 246"
         stroke="#b54d25"
@@ -177,8 +186,6 @@ function ArchitectureConnectors({ reduced }: { reduced: boolean }) {
         animate={{ opacity: 0.65 }}
         transition={{ duration: reduced ? 0 : 0.6, delay: reduced ? 0 : 0.42 }}
       />
-
-      {/* Right Wing -> Center AI Core */}
       <motion.path
         d="M 1054 210 L 1000 210"
         stroke="#3e5e44"
@@ -190,7 +197,6 @@ function ArchitectureConnectors({ reduced }: { reduced: boolean }) {
         animate={{ opacity: 0.9 }}
         transition={{ duration: reduced ? 0 : 0.6, delay: reduced ? 0 : 0.38 }}
       />
-      {/* Center AI Core -> Right Wing */}
       <motion.path
         d="M 1000 246 L 1054 246"
         stroke="#3e5e44"
@@ -206,7 +212,7 @@ function ArchitectureConnectors({ reduced }: { reduced: boolean }) {
   );
 }
 
-export default function Slide03Solution({
+export default function Slide02Solution({
   reduced = false,
 }: {
   index?: number;
@@ -214,27 +220,22 @@ export default function Slide03Solution({
   active?: boolean;
 }) {
   return (
-    <div className="absolute inset-0 flex flex-col justify-between overflow-hidden bg-clay px-24 py-16">
-      {/* Header */}
+    <div className="absolute inset-0 flex flex-col overflow-hidden bg-clay px-24 py-16">
       <header>
-        <Headline className="text-[66px]" delay={reduced ? 0 : 0.04}>
-          Sinduadi Circular{" "}
-          <span className="text-terracotta">Intelligence</span>
+        <Headline className="text-[64px]" delay={reduced ? 0 : 0.04}>
+          Sistem Data Terpadu untuk <span className="text-terracotta">Alur Hulu–Hilir</span>
         </Headline>
-        <Sub className="mt-3" delay={reduced ? 0 : 0.12}>
-          Satu platform terintegrasi yang menghubungkan pengelolaan sampah,
-          produksi sirkular, dan AI berbasis data.
+        <Sub className="mt-3 max-w-[1500px]" delay={reduced ? 0 : 0.12}>
+          Pencatatan sampah masuk, produksi, stok, dan permintaan pembeli berada
+          dalam satu alur data yang dapat diakses melalui asisten AI.
         </Sub>
       </header>
 
-      {/* Tri-Core Architecture Grid */}
       <section className="relative my-auto grid grid-cols-[1fr_340px_1fr] items-center gap-8 py-4">
         <ArchitectureConnectors reduced={reduced} />
 
-        {/* Left Wing: Waste Intelligence */}
         <WingPanel config={LEFT_WING} reduced={reduced} />
 
-        {/* Center Bridge: AI Assistant Core */}
         <motion.div
           initial={reduced ? false : { opacity: 0, scale: 0.92 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -247,35 +248,50 @@ export default function Slide03Solution({
         >
           <div className="neu-raised-lg flex h-[250px] w-[250px] items-center justify-center rounded-full p-6">
             <div className="neu-inset flex h-full w-full flex-col items-center justify-center rounded-full p-4">
-              <Sparkles className="h-12 w-12 text-amber" />
+              <Database className="h-11 w-11 text-amber" />
               <span className="mt-2 font-heading text-[24px] font-semibold leading-tight text-ink">
-                Asisten AI
+                Data Terpadu
               </span>
             </div>
           </div>
 
-          <NeuPanel className="mt-6 rounded-2xl px-6 py-4">
+          <NeuPanel className="mt-6 rounded-2xl px-5 py-4">
             <p className="text-[18px] font-medium leading-snug text-ink">
-              Menjawab pertanyaan bahasa alami &amp; menyajikan wawasan
-              operasional
+              Satu catatan operasional, satu basis SOP lokal
             </p>
-            <p className="mt-1 text-[15px] text-ink-muted">
-              Berbasis data sistem langsung &amp; SOP Sinduadi
+            <p className="mt-1.5 text-[16px] text-ink-muted">
+              Asisten AI menjawab dengan sitasi dan kontrol akses
             </p>
           </NeuPanel>
         </motion.div>
 
-        {/* Right Wing: Circular Economy */}
         <WingPanel config={RIGHT_WING} reduced={reduced} />
       </section>
 
-      {/* Bottom Footer */}
-      <footer className="flex justify-center">
-        <TakeawayStrip
-          delay={reduced ? 0 : 0.45}
-          text="Operasional sampah dan penciptaan nilai ekonomi berjalan pada satu lapisan kecerdasan bersama."
-        />
-      </footer>
+      <Float delay={reduced ? 0 : 0.42}>
+        <NeuPanel className="flex items-center gap-7 px-8 py-4">
+          <div className="shrink-0">
+            <p className="flex items-center gap-2 text-[15px] font-semibold uppercase tracking-[0.15em] text-ink-muted">
+              <BookOpen className="h-4 w-4" aria-hidden />
+              Kondisi lapangan
+            </p>
+            <p className="mt-1 text-[18px] font-semibold text-ink">
+              Diperhitungkan dalam desain
+            </p>
+          </div>
+          <div className="flex flex-1 flex-wrap items-center justify-end gap-2.5">
+            {CONDITION_CHIPS.map(({ icon: Icon, label }) => (
+              <span
+                key={label}
+                className="neu-inset-sm flex items-center gap-2 rounded-full px-4 py-2 text-[17px] font-medium text-ink"
+              >
+                <Icon className="h-4 w-4 text-terracotta" aria-hidden />
+                {label}
+              </span>
+            ))}
+          </div>
+        </NeuPanel>
+      </Float>
     </div>
   );
 }

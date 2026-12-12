@@ -37,31 +37,31 @@ const MODULES: WorkspaceModule[] = [
   {
     id: "dashboard",
     name: "Dasbor Operasional",
-    summary: "Pantauan harian alur sampah, stok & pendapatan",
+    summary: "Ringkasan harian alur sampah, stok, dan pendapatan",
     icon: LayoutDashboard,
   },
   {
     id: "waste",
-    name: "Intelijen Sampah",
-    summary: "Sampah masuk padukuhan, sortir CV & log fraksi",
+    name: "Inteligensi Sampah",
+    summary: "Penerimaan, klasifikasi, dan log fraksi",
     icon: Trash2,
   },
   {
     id: "processing",
-    name: "Pengolahan & Produksi",
-    summary: "Batch konversi maggot BSF, kasgot & paving",
+    name: "Pengolahan dan Produksi",
+    summary: "Batch konversi maggot BSF, kasgot, dan paving",
     icon: Factory,
   },
   {
     id: "inventory",
-    name: "Inventori & Pasar",
-    summary: "Katalog produk, stok tersedia & pesanan pembeli",
+    name: "Inventori dan Pasar",
+    summary: "Katalog, stok, dan pesanan pembeli",
     icon: PackageSearch,
   },
   {
     id: "assistant",
-    name: "Asisten AI & SOP RAG",
-    summary: "Tanya-jawab berbasis data langsung & SOP desa",
+    name: "Asisten AI dan SOP",
+    summary: "Tanya-jawab berbasis data operasional dan SOP",
     icon: MessagesSquare,
   },
 ];
@@ -70,23 +70,23 @@ const DASHBOARD_METRICS = [
   {
     label: "Sampah Masuk Hari Ini",
     value: "4,8 t",
-    tag: "Demo",
+    tag: "Simulasi",
     accent: "text-terracotta",
-    detail: "Tercatat dari 9 rute padukuhan masuk",
+    detail: "Tercatat dari 9 rute padukuhan",
   },
   {
     label: "Pemulihan Organik",
     value: "64%",
-    tag: "Demo",
+    tag: "Simulasi",
     accent: "text-olive",
-    detail: "Dialihkan ke biokonversi BSF & kompos",
+    detail: "Dialihkan ke biokonversi BSF dan kompos",
   },
   {
     label: "Permintaan Pembeli Aktif",
     value: "12 pesanan",
-    tag: "Demo",
+    tag: "Simulasi",
     accent: "text-amber",
-    detail: "Menunggu pemenuhan dari 4 SKU sirkular",
+    detail: "Menunggu pemenuhan dari 4 jenis produk",
   },
 ];
 
@@ -97,7 +97,7 @@ const MATERIAL_STREAMS = [
     mass: "3,07 t",
     width: "64%",
     barClass: "bg-olive",
-    note: "Organik dapur & pasar dialirkan ke biopond BSF",
+    note: "Organik dapur dan pasar dialirkan ke biopond BSF",
   },
   {
     label: "Fraksi Daur Ulang (PET / Kertas / Logam)",
@@ -105,7 +105,7 @@ const MATERIAL_STREAMS = [
     mass: "1,01 t",
     width: "21%",
     barClass: "bg-amber",
-    note: "Polimer pres, kardus gelombang & aluminium bekas",
+    note: "Polimer pres, kardus gelombang, dan aluminium bekas",
   },
   {
     label: "Minyak Jelantah",
@@ -113,7 +113,7 @@ const MATERIAL_STREAMS = [
     mass: "0,29 t",
     width: "6%",
     barClass: "bg-terracotta",
-    note: "Minyak rumah tangga & warung tersaring dalam drum segel",
+    note: "Minyak rumah tangga dan warung, tersaring dalam drum tersegel",
   },
   {
     label: "Fraksi Residu",
@@ -127,28 +127,28 @@ const MATERIAL_STREAMS = [
 
 const INCOMING_LOADS = [
   {
-    padukuhan: "Padukuhan Pogung Kidul — Organik & Rumah Tangga",
+    padukuhan: "Padukuhan Pogung Kidul: Organik dan Rumah Tangga",
     weight: "1.640 kg",
-    cvTag: "CV: Organik Dapur 74% · Plastik Film 18%",
-    status: "Terverifikasi CV",
+    cvTag: "Klasifikasi: organik dapur 74%, plastik film 18%",
+    status: "Terverifikasi klasifikasi",
     statusColor: "text-olive",
     dotColor: "bg-olive",
     fractions: ["Organik Basah", "Sachet / Film", "Residu"],
   },
   {
-    padukuhan: "Padukuhan Gemawang — Plastik & Kardus Terpilah",
+    padukuhan: "Padukuhan Gemawang: Plastik dan Kardus Terpilah",
     weight: "1.280 kg",
-    cvTag: "CV: PET Bening 52% · Kardus OCC 41%",
+    cvTag: "Klasifikasi: PET bening 52%, kardus OCC 41%",
     status: "Pemilahan Selesai",
     statusColor: "text-amber",
     dotColor: "bg-amber",
     fractions: ["PET Bening", "Kardus / OCC", "Logam Kaleng"],
   },
   {
-    padukuhan: "Padukuhan Kutu Dukuh — Rumah Tangga & Jelantah",
+    padukuhan: "Padukuhan Kutu Dukuh: Rumah Tangga dan Jelantah",
     weight: "1.120 kg",
-    cvTag: "CV: Organik Campur 58% · Jeriken Minyak Segel",
-    status: "Ditimbang & Dicatat",
+    cvTag: "Klasifikasi: organik campur 58%, jeriken minyak tersegel",
+    status: "Ditimbang dan dicatat",
     statusColor: "text-terracotta",
     dotColor: "bg-terracotta",
     fractions: ["Minyak Jelantah", "Organik Dapur", "Plastik Keras"],
@@ -158,31 +158,31 @@ const INCOMING_LOADS = [
 const CONVERSION_BATCHES = [
   {
     title: "Biokonversi Larva BSF",
-    subtitle: "Bahan organik menjadi panen maggot segar",
+    subtitle: "Bahan organik menjadi panen maggot",
     batchCode: "Batch #BSF-204",
     stage: "Tahap Pemberian Pakan",
-    input: "1.850 kg organik dapur & pasar terpilah",
-    output: "~310 kg proyeksi larva hidup + kasgot",
+    input: "1.850 kg organik dapur dan pasar terpilah",
+    output: "±310 kg proyeksi larva hidup dan kasgot",
     accent: "text-olive",
     pillBg: "bg-olive",
   },
   {
     title: "Pupuk Organik Kasgot",
-    subtitle: "Batch kompos diayak & dimatangkan",
+    subtitle: "Batch kompos yang diayak dan dimatangkan",
     batchCode: "Batch #KSG-118",
-    stage: "Pematangan & Pengemasan",
-    input: "920 kg residu BSF & pangkasan taman",
+    stage: "Pematangan dan Pengemasan",
+    input: "920 kg residu BSF dan pangkasan taman",
     output: "540 kg kasgot berkadar air seimbang",
     accent: "text-amber",
     pillBg: "bg-amber",
   },
   {
     title: "Pemulihan Nilai Anorganik",
-    subtitle: "Cetak paving block & pres bal terpilah",
+    subtitle: "Pencetakan paving block dan pengepresan bal terpilah",
     batchCode: "Batch #INV-089",
-    stage: "Pencetakan & Pengepresan",
-    input: "680 kg film LDPE, multilayer & PET",
-    output: "420 paving block + 3 bal PET pres",
+    stage: "Pencetakan dan Pengepresan",
+    input: "680 kg film LDPE, multilayer, dan PET",
+    output: "420 paving block dan 3 bal PET pres",
     accent: "text-terracotta",
     pillBg: "bg-terracotta",
   },
@@ -190,22 +190,22 @@ const CONVERSION_BATCHES = [
 
 const PRODUCTS = [
   {
-    name: "Pakan Maggot BSF Segar & Kering",
-    unit: "Per kg · Karung anyam 5 kg",
+    name: "Pakan Maggot BSF Segar dan Kering",
+    unit: "Per kg; karung anyam 5 kg",
     stock: "185 kg tersedia",
     availability: "Tersedia",
     badgeColor: "text-olive",
     dotColor: "bg-olive",
-    audience: "Peternak lele & koperasi unggas",
+    audience: "Peternak lele dan koperasi unggas",
   },
   {
     name: "Kompos Organik Kasgot",
     unit: "Per karung matang 25 kg",
-    stock: "42 karung siap",
+    stock: "42 karung siap kirim",
     availability: "Siap Kirim",
     badgeColor: "text-olive",
     dotColor: "bg-olive",
-    audience: "Kebun urban & petani padi Sleman",
+    audience: "Kebun urban dan petani padi Sleman",
   },
   {
     name: "Telur Bebek Asin",
@@ -218,12 +218,12 @@ const PRODUCTS = [
   },
   {
     name: "Paving Block Daur Ulang",
-    unit: "Per buah · 20 bh / m²",
-    stock: "640 bh matang",
+    unit: "Per buah; 20 buah/m²",
+    stock: "640 buah siap",
     availability: "Batch Dipesan",
     badgeColor: "text-terracotta",
     dotColor: "bg-terracotta",
-    audience: "Gang kalurahan & jalan halaman",
+    audience: "Gang kalurahan dan halaman",
   },
 ];
 
@@ -232,19 +232,19 @@ const QA_EXCHANGES = [
     question:
       "Padukuhan mana yang memiliki porsi fraksi residu tertinggi pada penerimaan TPST minggu ini?",
     answer:
-      "Catatan TPST menunjukkan Padukuhan Pogung Kidul mencatat porsi residu tertinggi sebesar 13,4% (didominasi sachet multilayer basah tercampur sisa makanan). Gemawang terendah di 6,1% berkat pemilahan awal di rumah tangga.",
-    source: "Berbasis Catatan Penerimaan & Pemilahan TPST",
+      "Catatan TPST menunjukkan Padukuhan Pogung Kidul memiliki porsi residu tertinggi sebesar 13,4%, didominasi sachet multilayer basah yang tercampur sisa makanan. Gemawang terendah pada 6,1% karena pemilahan awal di rumah tangga.",
+    source: "Berdasarkan catatan penerimaan dan pemilahan TPST",
   },
   {
     question:
       "Bagaimana SOP Sinduadi untuk menerima dan menyimpan jelantah rumah tangga sebelum dijemput pengepul?",
     answer:
       "Sesuai SOP-TPST-04: saring jelantah masuk memakai saringan 100-mesh ke jeriken HDPE 25 L berlabel, catat padukuhan asal dan bobot bersih di Intelijen Sampah, lalu simpan di rak teduh berpenampung sebelum penjemputan mitra biodiesel.",
-    source: "Berbasis Basis Pengetahuan SOP Sinduadi",
+    source: "Berdasarkan Basis Pengetahuan SOP Sinduadi",
   },
 ];
 
-export default function Slide04Demo({ reduced = false }: SlideProps) {
+export default function Slide03Demo({ reduced = false }: SlideProps) {
   const [activeTab, setActiveTab] = useState(0);
   const current = MODULES[activeTab];
   const ActiveIcon = current.icon;
@@ -255,10 +255,11 @@ export default function Slide04Demo({ reduced = false }: SlideProps) {
       <div className="flex items-end justify-between gap-8">
         <div>
           <Headline className="text-[66px]">
-            Kecerdasan <span className="text-olive">dalam Aksi</span>
+            Demo Alur Kerja: <span className="text-olive">Pencatatan hingga Penjualan</span>
           </Headline>
           <Sub className="mt-2">
-            Jelajahi lima ruang kerja nyata Sinduadi Circular Intelligence.
+            Prototipe interaktif dengan data simulasi. Pilih modul untuk
+            melihat alur kerja.
           </Sub>
         </div>
 
@@ -270,7 +271,7 @@ export default function Slide04Demo({ reduced = false }: SlideProps) {
               rel="noreferrer"
               className="neu-interactive rounded-full px-6 py-3 text-[18px] font-semibold text-terracotta flex items-center gap-2 shrink-0"
             >
-              <span>Buka Aplikasi Langsung</span>
+              <span>Buka aplikasi</span>
               <ExternalLink className="h-5 w-5" />
             </a>
           </Float>
@@ -340,8 +341,8 @@ export default function Slide04Demo({ reduced = false }: SlideProps) {
                 </div>
               </div>
 
-              <span className="neu-inset-sm rounded-full px-4 py-1.5 text-[14px] font-medium text-ink-muted shrink-0">
-                Tampilan Ilustrasi Aplikasi · Data Demo
+              <span className="neu-inset-sm rounded-full px-4 py-1.5 text-[15px] font-medium text-ink-muted shrink-0">
+                Prototipe Antarmuka · Data Simulasi
               </span>
             </div>
 
@@ -390,11 +391,11 @@ export default function Slide04Demo({ reduced = false }: SlideProps) {
                               Rincian Aliran Material
                             </h3>
                             <p className="text-[15px] text-ink-soft">
-                              Porsi tonase terpilah harian di setiap jalur pemulihan
+                              Proporsi berat material terpilah per jalur pemulihan
                             </p>
                           </div>
                           <span className="neu-raised-sm rounded-full px-4 py-1.5 text-[14px] font-semibold text-olive">
-                            91% Potensi Pengalihan Total
+                            91% potensi pengalihan material
                           </span>
                         </div>
 
@@ -439,11 +440,11 @@ export default function Slide04Demo({ reduced = false }: SlideProps) {
                           <div className="flex items-center gap-3">
                             <ScanSearch className="h-5 w-5 text-terracotta" />
                             <h3 className="font-heading text-[22px] font-semibold text-ink">
-                              Muatan Padukuhan Masuk &amp; Klasifikasi CV
+                              Muatan Padukuhan dan Klasifikasi Visual
                             </h3>
                           </div>
                           <span className="neu-raised-sm rounded-full px-4 py-1 text-[14px] font-medium text-ink-soft">
-                            Sinkronisasi Timbangan + Kamera Visi
+                            Sinkronisasi timbangan dan kamera
                           </span>
                         </div>
 
@@ -593,10 +594,10 @@ export default function Slide04Demo({ reduced = false }: SlideProps) {
                           </span>
                           <div>
                             <p className="text-[16px] font-semibold text-ink">
-                              Integrasi Pesanan Pembeli Langsung via WhatsApp
+                              Pemesanan Pembeli melalui WhatsApp
                             </p>
                             <p className="text-[14px] text-ink-soft">
-                              Pembeli memesan batch tersedia langsung dari katalog dan mengonfirmasi pengambilan melalui WhatsApp TPST.
+                              Pembeli memesan batch yang tersedia dari katalog dan mengonfirmasi pengambilan melalui WhatsApp TPST.
                             </p>
                           </div>
                         </div>

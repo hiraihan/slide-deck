@@ -39,9 +39,23 @@ Navigation uses silent keyboard shortcuts in [`components/presentation/Presentat
 - **Home / End** — jump to first / last slide
 - **F** — toggle fullscreen (`Esc` exits browser fullscreen)
 
-## Slide 4 — Interactive 5-Module Workspace Explorer
+## Pitch Kit
 
-Slide 4 ([`components/presentation/slides/Slide04Demo.tsx`](components/presentation/slides/Slide04Demo.tsx)) presents an interactive, self-paced 5-module workspace explorer covering:
+The competition asks for a max-5-slide deck plus a short summary, evidence of
+AI use, and a backup. Those live in [`pitch/`](pitch):
+
+- `pitch/narasi.md` — 5-minute script, demo choreography, Q&A prep, checklist
+- `pitch/ringkasan.md` — one-page summary (problem, users, solution, AI, status)
+- `pitch/sumber.md` — sourced village data and honesty notes
+- `pitch/backup/` — per-slide PNGs, `deck-backup.pdf`, app screenshots, and a
+  17-second demo recording (`demo.webm`)
+
+The five slides follow the showcase flow: **problem & users → solution → demo
+→ AI role → tested vs simulated / next step**.
+
+## Slide 3 — Interactive 5-Module Workspace Explorer
+
+Slide 3 ([`components/presentation/slides/Slide03Demo.tsx`](components/presentation/slides/Slide03Demo.tsx)) presents an interactive, self-paced 5-module workspace explorer covering:
 
 1. **Dashboard** — waste, production, stock, and transaction summary
 2. **Waste Intelligence** — incoming waste intake, weight, material type, and sorting outcomes
@@ -59,7 +73,7 @@ To pair the workspace explorer with a live deployment link, configure `NEXT_PUBL
 NEXT_PUBLIC_DEMO_URL=https://your-app.example
 ```
 
-When set, Slide 4 renders an **Open application** link (opens in a new tab) alongside the 5-module tactile explorer. When unset, the slide operates seamlessly as a standalone interactive explorer.
+When set, Slide 3 renders an **Open application** link (opens in a new tab) alongside the 5-module tactile explorer. When unset, the slide operates seamlessly as a standalone interactive explorer.
 
 ## Project Structure
 
@@ -74,9 +88,9 @@ components/presentation/
   AnimatedNumber.tsx      Accessible count-up animation helper
   slides/
     shared.tsx            EASE, Headline, Sub, Float, NeuWell, NeuPanel, TakeawayStrip
-    Slide01Ecosystem.tsx  Circular-economy ecosystem diagram and key metrics
-    Slide02Challenge.tsx  Three core field & operational challenges
-    Slide03Solution.tsx   Platform architecture and AI assistant layer
-    Slide04Demo.tsx       Interactive 5-module workspace explorer (+ optional live link)
-    Slide05Impact.tsx     Triple-bottom-line impact and closing
+    Slide01Problem.tsx    Problem, users, sourced field quotes, capacity gap
+    Slide02Solution.tsx   Hulu-hilir platform architecture + real-condition fit
+    Slide03Demo.tsx       Interactive 5-module workspace explorer (+ optional live link)
+    Slide04AiRole.tsx     Three AI roles in the product + build-time AI evidence
+    Slide05Next.tsx       Tested vs simulated, first trial, closing
 ```

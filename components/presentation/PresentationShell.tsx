@@ -4,20 +4,20 @@ import { useCallback, useEffect, useState } from "react";
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 
 import { useReducedMotion, useStageScale } from "./hooks";
-import Slide01Ecosystem from "./slides/Slide01Ecosystem";
-import Slide02Challenge from "./slides/Slide02Challenge";
-import Slide03Solution from "./slides/Slide03Solution";
-import Slide04Demo from "./slides/Slide04Demo";
-import Slide05Impact from "./slides/Slide05Impact";
+import Slide01Problem from "./slides/Slide01Problem";
+import Slide02Solution from "./slides/Slide02Solution";
+import Slide03Demo from "./slides/Slide03Demo";
+import Slide04AiRole from "./slides/Slide04AiRole";
+import Slide05Next from "./slides/Slide05Next";
 
 export type SlideProps = { index: number; reduced: boolean; active?: boolean };
 
 const SLIDES: React.ComponentType<SlideProps>[] = [
-  Slide01Ecosystem,
-  Slide02Challenge,
-  Slide03Solution,
-  Slide04Demo,
-  Slide05Impact,
+  Slide01Problem,
+  Slide02Solution,
+  Slide03Demo,
+  Slide04AiRole,
+  Slide05Next,
 ];
 
 export default function PresentationShell() {
