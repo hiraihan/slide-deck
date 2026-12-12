@@ -1,200 +1,265 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { ArrowUpRight, Quote, Users } from "lucide-react";
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 
 import AnimatedNumber from "../AnimatedNumber";
-import { EASE, Float, Headline, NeuPanel, Sub, TakeawayStrip } from "./shared";
+import Slide01WasteIso from "../illustrations/Slide01WasteIso";
+import {
+  EditorialTag,
+  Float,
+  Headline,
+  SerifAccent,
+  type SlideProps,
+  SlideTopBar,
+} from "./shared";
 
 const SOURCE_URL =
   "https://rri.co.id/yogyakarta/regional/2906094/olah-lima-ton-sampah-tiap-hari-tpst-sinduadi-sleman-hasilkan-rp28-juta-per-bulan";
 
-type Voice = {
-  quote: string;
-  name: string;
-  role: string;
-  tag: string;
-  accent: "terracotta" | "amber" | "olive";
-};
+type ScenarioTons = 24 | 30;
+type VisualMode = "gap" | "composition";
 
-const VOICES: Voice[] = [
-  {
-    quote: "Sampah-sampah yang belum terpilah menjadi kendala dalam proses pengolahan sampah.",
-    name: "Ainul Huri",
-    role: "Direktur TPST Gumregah Gayeng Regeng",
-    tag: "Pemilahan di sumber",
-    accent: "terracotta",
-  },
-  {
-    quote: "Diperlukan pula peremajaan mesin pemilah dan pengolah sampah.",
-    name: "Ainul Huri",
-    role: "Direktur TPST Gumregah Gayeng Regeng",
-    tag: "Kapasitas mesin",
-    accent: "amber",
-  },
-  {
-    quote: "Warga harus memisahkan terlebih dahulu antara sampah organik dan anorganik.",
-    name: "Senen Haryanto",
-    role: "Lurah Sinduadi",
-    tag: "Partisipasi warga",
-    accent: "olive",
-  },
-];
-
-const ACCENT_TEXT: Record<Voice["accent"], string> = {
-  terracotta: "text-terracotta",
-  amber: "text-amber",
-  olive: "text-olive",
-};
-
-const PERSONAS = [
-  "Operator TPST dan rekan disabilitas Tuwanggana",
-  "Warga di 18 padukuhan",
-  "Mitra dan pembeli produk sirkular",
-];
+const TPST_CAPACITY = 5;
 
 export default function Slide01Problem({
   reduced = false,
-}: {
-  index?: number;
-  reduced?: boolean;
-  active?: boolean;
-}) {
+  fallbackMode = false,
+}: SlideProps) {
+  const [scenario, setScenario] = useState<ScenarioTons>(30);
+  const [mode, setMode] = useState<VisualMode>("gap");
+
+  const isStatic = reduced || fallbackMode;
+  const activeScenario: ScenarioTons = fallbackMode ? 30 : scenario;
+  const activeMode: VisualMode = fallbackMode ? "gap" : mode;
+
+  const gapTons = activeScenario - TPST_CAPACITY;
+
   return (
-    <div className="absolute inset-0 flex flex-col overflow-hidden bg-clay px-24 py-16">
-      <header>
-        <Headline className="text-[66px]">
-          Kapasitas dan <span className="text-terracotta">Data Operasional</span> TPST Sinduadi
-        </Headline>
-        <Sub className="mt-3 max-w-[1500px]">
-          TPST mengolah hingga 5 ton sampah per hari, sedangkan timbulan Sinduadi
-          diperkirakan 24–30 ton per hari dari 18 padukuhan. Pencatatan yang
-          terpisah menyulitkan pengelolaan kesenjangan tersebut.
-        </Sub>
-      </header>
+    <div className="absolute inset-0 flex flex-col overflow-hidden px-24 pt-12 pb-24">
+      <SlideTopBar
+        section="01 · THE CHALLENGE · TIMBULAN SAMPAH SINDUADI"
+        slideNumber="01"
+        rightBadge={
+          <EditorialTag label="18 Padukuhan · Sinduadi" tone="forest" />
+        }
+      />
 
-      <div className="mt-5 flex flex-wrap items-center gap-3">
-        <span className="flex items-center gap-2 text-[16px] font-semibold uppercase tracking-[0.16em] text-ink-muted">
-          <Users className="h-4 w-4" aria-hidden />
-          Pengguna
-        </span>
-        {PERSONAS.map((persona) => (
-          <span
-            key={persona}
-            className="neu-raised-sm rounded-full px-4 py-1.5 text-[17px] font-medium text-ink"
-          >
-            {persona}
-          </span>
-        ))}
-      </div>
+      <div className="mt-7 grid min-h-0 flex-1 grid-cols-[1.02fr_0.98fr] items-stretch gap-12">
+        {/* LEFT COLUMN: Data, Evidence & Light Interactive Controls */}
+        <div className="flex min-h-0 flex-col justify-between">
+          <div>
+            <Headline className="text-[56px]" reduced={isStatic}>
+              Timbulan <span className="text-terra">24–30 ton</span>, olahan
+              TPST <SerifAccent className="text-leaf">baru 5 ton.</SerifAccent>
+            </Headline>
 
-      <div className="mt-6 grid min-h-0 flex-1 grid-cols-[1.22fr_0.78fr] gap-10 pb-4">
-        <div className="flex min-h-0 flex-col gap-4">
-          {VOICES.map((voice, idx) => (
-            <Float key={voice.tag} delay={reduced ? 0 : 0.12 + idx * 0.06} className="flex-1">
-              <NeuPanel className="flex h-full flex-col justify-between p-6">
-                <div>
-                  <Quote
-                    className={`h-6 w-6 ${ACCENT_TEXT[voice.accent]}`}
-                    aria-hidden
+            {/* Hero Numbers Row */}
+            <Float
+              delay={0.05}
+              reduced={isStatic}
+              className="sw-card mt-5 grid grid-cols-2 gap-7 px-6 py-4"
+            >
+              <div>
+                <div className="flex items-baseline gap-2.5">
+                  <AnimatedNumber
+                    value={TPST_CAPACITY}
+                    reduced={isStatic}
+                    className="font-heading text-[66px] font-extrabold leading-none tabular-nums tracking-[-0.04em] text-leaf"
                   />
-                  <p className="mt-2.5 font-heading text-[25px] font-medium leading-[1.28] text-ink">
-                    &ldquo;{voice.quote}&rdquo;
-                  </p>
-                </div>
-                <div className="mt-2 flex items-end justify-between gap-5">
-                  <div>
-                    <p className="text-[18px] font-semibold text-ink">{voice.name}</p>
-                    <p className="text-[16px] text-ink-muted">{voice.role}</p>
-                  </div>
-                  <span
-                    className={`neu-inset-sm shrink-0 rounded-full px-4 py-1.5 text-[16px] font-semibold ${ACCENT_TEXT[voice.accent]}`}
-                  >
-                    {voice.tag}
+                  <span className="font-heading text-[22px] font-bold text-leaf">
+                    ton/hari
                   </span>
                 </div>
-              </NeuPanel>
+                <p className="mt-2 text-[16.5px] font-medium leading-snug text-ink-soft">
+                  Diolah TPST Gumregah Gayeng Regeng (~17–21%)
+                </p>
+              </div>
+
+              <div className="border-l border-line pl-7">
+                <div className="flex items-baseline gap-2.5">
+                  <AnimatedNumber
+                    value={activeScenario}
+                    reduced={isStatic}
+                    className="font-heading text-[66px] font-extrabold leading-none tabular-nums tracking-[-0.04em] text-terra"
+                  />
+                  <span className="font-heading text-[22px] font-bold text-terra">
+                    ton/hari
+                  </span>
+                </div>
+                <p className="mt-2 text-[16.5px] font-medium leading-snug text-ink-soft">
+                  {fallbackMode
+                    ? "Estimasi timbulan (kesenjangan 19–25 ton/hari)"
+                    : `Estimasi timbulan (kesenjangan ${gapTons} ton/hari)`}
+                </p>
+              </div>
             </Float>
-          ))}
-        </div>
 
-        <Float delay={reduced ? 0 : 0.18}>
-          <NeuPanel className="flex h-full flex-col justify-between p-6">
-            <div>
-              <div className="flex items-baseline gap-3">
-                <span className="font-heading text-[58px] font-semibold leading-none text-olive">
-                  <AnimatedNumber value={5} />
-                </span>
-                <span className="font-heading text-[28px] font-semibold leading-none text-olive">
-                  ton/hari
-                </span>
-              </div>
-              <p className="mt-2 text-[19px] font-semibold text-ink">
-                Diolah TPST saat ini
-              </p>
-              <div className="neu-inset-sm mt-3 h-4 w-full overflow-hidden rounded-full p-0.5">
-                <motion.div
-                  initial={reduced ? false : { width: 0 }}
-                  animate={{ width: "18%" }}
-                  transition={{ duration: reduced ? 0 : 0.8, delay: 0.3, ease: EASE }}
-                  className="h-full rounded-full bg-olive"
-                />
-              </div>
-            </div>
+            {/* Light Interactive Controls */}
+            <Float
+              delay={0.08}
+              reduced={isStatic}
+              className="mt-4 flex flex-wrap items-center gap-2.5"
+            >
+              {fallbackMode ? (
+                <div className="flex items-center gap-3 rounded-xl border border-line bg-white/80 px-4 py-2 text-[15px] font-semibold text-forest">
+                  <span>Skenario 30 t/hari (kesenjangan 25 t/hari)</span>
+                  <span className="text-ink-muted">·</span>
+                  <span className="text-leaf">~60% organik</span>
+                  <span className="text-ink-muted">/</span>
+                  <span className="text-ochre">~40% anorganik</span>
+                </div>
+              ) : (
+                <>
+                  <div
+                    role="group"
+                    aria-label="Pilih skenario estimasi timbulan sampah"
+                    className="inline-flex items-center gap-2"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setScenario(24)}
+                      data-active={activeScenario === 24}
+                      className="sw-btn-terra rounded-xl px-3.5 py-2 font-mono text-[13.5px] font-semibold tracking-[0.02em]"
+                    >
+                      Estimasi 24 t/hari
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setScenario(30)}
+                      data-active={activeScenario === 30}
+                      className="sw-btn-terra rounded-xl px-3.5 py-2 font-mono text-[13.5px] font-semibold tracking-[0.02em]"
+                    >
+                      Estimasi 30 t/hari
+                    </button>
+                  </div>
 
-            <div className="mt-6">
-              <div className="flex items-baseline gap-3">
-                <span className="font-heading text-[58px] font-semibold leading-none text-terracotta">
-                  24–30
-                </span>
-                <span className="font-heading text-[28px] font-semibold leading-none text-terracotta">
-                  ton/hari
-                </span>
-              </div>
-              <p className="mt-2 text-[19px] font-semibold text-ink">
-                Estimasi timbulan Sinduadi
-              </p>
-              <div className="neu-inset-sm mt-3 h-4 w-full overflow-hidden rounded-full p-0.5">
-                <motion.div
-                  initial={reduced ? false : { width: 0 }}
-                  animate={{ width: "100%" }}
-                  transition={{ duration: reduced ? 0 : 0.9, delay: 0.4, ease: EASE }}
-                  className="h-full rounded-full bg-terracotta/80"
-                />
-              </div>
-            </div>
+                  <span
+                    className="mx-1 h-6 w-px bg-line-strong"
+                    aria-hidden
+                  />
 
-            <div className="neu-inset-sm mt-6 rounded-2xl p-5">
-              <p className="text-[17px] font-semibold text-ink">
-                Temuan tambahan: data operasional terpisah
-              </p>
-              <p className="mt-2 text-[18px] leading-snug text-ink-soft">
-                Catatan sampah, produksi, stok, dan permintaan pembeli masih
-                tersebar, sehingga keputusan harian bergantung pada rekap
-                manual dan pesan WhatsApp.
-              </p>
-            </div>
+                  <div
+                    role="group"
+                    aria-label="Pilih mode tampilan kesenjangan atau komposisi"
+                    className="inline-flex items-center gap-2"
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setMode("gap")}
+                      data-active={activeMode === "gap"}
+                      className="sw-btn rounded-xl px-3.5 py-2 font-mono text-[13.5px] font-semibold tracking-[0.02em]"
+                    >
+                      Lihat Kesenjangan
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setMode("composition")}
+                      data-active={activeMode === "composition"}
+                      className="sw-btn-leaf rounded-xl px-3.5 py-2 font-mono text-[13.5px] font-semibold tracking-[0.02em]"
+                    >
+                      Komposisi 60/40
+                    </button>
+                  </div>
+                </>
+              )}
+            </Float>
 
+            {/* Evidence & Field Reality Rows */}
+            <Float
+              delay={0.11}
+              reduced={isStatic}
+              className="sw-card mt-5 divide-y divide-line px-6 py-1.5"
+            >
+              <div className="grid grid-cols-[175px_1fr] gap-5 py-3.5">
+                <span className="pt-1 font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-terra">
+                  01 · Pemilahan Hulu
+                </span>
+                <p className="text-[16.5px] leading-[1.48] text-forest">
+                  <em className="italic">
+                    &ldquo;Sampah-sampah yang belum terpilah menjadi kendala
+                    dalam proses pengolahan sampah.&rdquo;
+                  </em>{" "}
+                  — <strong className="font-bold">Ainul Huri</strong> (Direktur
+                  TPST); <strong className="font-bold">Senen Haryanto</strong>{" "}
+                  (Lurah Sinduadi) mengajak warga memilah organik &amp;
+                  anorganik dari rumah.{" "}
+                  <span className="font-medium text-ink-muted">
+                    (Komposisi RRI: ~60% organik, ~40% anorganik)
+                  </span>
+                </p>
+              </div>
+
+              <div className="grid grid-cols-[175px_1fr] gap-5 py-3.5">
+                <span className="pt-1 font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-ochre">
+                  02 · Data Terpisah
+                </span>
+                <p className="text-[16.5px] leading-[1.48] text-forest">
+                  Pencatatan sampah masuk, pengolahan, stok, dan potensi nilai
+                  ekonomi masih manual &amp; tersebar di WhatsApp.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-[175px_1fr] gap-5 py-3.5">
+                <span className="pt-1 font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-leaf">
+                  03 · Pengguna
+                </span>
+                <p className="text-[16.5px] leading-[1.48] text-forest">
+                  <strong className="font-bold">18 Padukuhan:</strong> Operator
+                  TPST &amp; rekan disabilitas Tuwanggana · Warga 18 padukuhan ·
+                  Mitra &amp; pembeli produk sirkular.
+                </p>
+              </div>
+            </Float>
+          </div>
+
+          {/* Source Footer */}
+          <Float
+            delay={0.14}
+            reduced={isStatic}
+            className="mt-4 flex items-center justify-between gap-4 pt-1 text-[14px] text-ink-muted"
+          >
+            <span>
+              Sumber: RRI Yogyakarta, 18 Nov 2026 (estimasi timbulan, bukan
+              hasil timbangan)
+            </span>
             <a
               href={SOURCE_URL}
               target="_blank"
-              rel="noreferrer"
-              className="mt-5 flex items-center gap-2 text-[17px] font-medium text-ink-muted transition-colors hover:text-terracotta"
+              rel="noopener noreferrer"
+              className="inline-flex shrink-0 items-center gap-1 font-mono text-[14px] font-semibold text-forest underline decoration-leaf decoration-2 underline-offset-4 transition-colors hover:text-leaf"
             >
-              Sumber: RRI Yogyakarta, 18 Nov 2026
+              <span>rri.co.id</span>
               <ArrowUpRight className="h-4 w-4" aria-hidden />
             </a>
-          </NeuPanel>
+          </Float>
+        </div>
+
+        {/* RIGHT COLUMN: Architectural Isometric 3D Flat Illustration Stage */}
+        <Float delay={0.1} reduced={isStatic} className="min-h-0 h-full">
+          <div className="iso-stage flex h-full flex-col justify-between p-5">
+            <div className="flex min-h-0 flex-1 items-center justify-center">
+              <Slide01WasteIso
+                scenario={activeScenario}
+                mode={activeMode}
+                reduced={isStatic}
+              />
+            </div>
+
+            <div className="mt-3 flex shrink-0 items-center justify-between gap-4 border-t border-line pt-3 text-[14px] text-ink-muted">
+              <span>
+                Proyeksi isometrik perbandingan timbulan harian vs kapasitas
+                TPST
+              </span>
+              <span className="rounded-full bg-white/80 px-3 py-1 font-mono text-[12.5px] font-semibold uppercase tracking-[0.06em] text-forest">
+                {activeMode === "composition"
+                  ? "MODE KOMPOSISI 60 / 40"
+                  : `KESENJANGAN ${gapTons} TON/HARI`}
+              </span>
+            </div>
+          </div>
         </Float>
       </div>
-
-      <Float delay={reduced ? 0 : 0.32} className="mt-4 flex justify-center">
-        <TakeawayStrip
-          accent="terracotta"
-          delay={0}
-          text="Pengelolaan kesenjangan kapasitas memerlukan data operasional yang terpadu dan dapat ditelusuri."
-        />
-      </Float>
     </div>
   );
 }
